@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreNoteRequest;
+use App\Models\Note;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
+use App\Notifications\NotePublished;
+
+class NoteController extends Controller
+{
+    public function index()
+    {
+        Gate::authorize('viewAny', Note::class);
+
+        return view('notes.index', [
+            'notes' => Auth::user()->notes,
+        ]);
+    }
+
+    public function create()
+    {
+        Gate::authorize('create', Note::class);
+
+        return view('notes.create');
+    }
+
+    public function store(StoreNoteRequest $request)
+    {
+        Gate::authorize('create', Note::class);
+
+        $note = Auth::user()->notes()->create($request->validated());
+
+        $request->user()->notify(new NotePublished($note));
+
+        return redirect('/notes');
+    }
+    
+
+    public function show(Note $note)
+    {
+        Gate::authorize('view', $note);
+
+        return view('notes.show', ['note' => $note]);
+    }
+
+    public function edit(Note $note)
+    {
+        Gate::authorize('update', $note);
+
+        return view('notes.edit', ['note' => $note]);
+    }
+
+    public function update(StoreNoteRequest $request, Note $note)
+    {
+        Gate::authorize('update', $note);
+
+        $note->update($request->validated());
+
+        return redirect('/notes/' . $note->id);
+    }
+
+    public function destroy(Note $note)
+    {
+        Gate::authorize('delete', $note);
+
+        $note->delete();
+
+        return redirect('/notes');
+    }
+    
+}
