@@ -25,9 +25,9 @@
 
             @can('view-admin')
                 <a href="/admin" class="btn btn-warning btn-outline btn-sm">Admin</a>
+                <a href="/components-test" class="btn btn-ghost btn-sm">UI Test</a>
             @endcan
 
-            <a href="/components-test" class="btn btn-ghost btn-sm">UI Test</a>
 
             @guest
                 <a href="/login" class="btn btn-outline btn-sm">Log In</a>

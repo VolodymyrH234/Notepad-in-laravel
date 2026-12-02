@@ -9,11 +9,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
 Route::view('/about', 'about');
-Route::view('/components-test', 'components-test');
 
 // Адмін-панель (захищена Gate view-admin -> повертає 404 не-адмінам)
 Route::view('/admin', 'admin')->can('view-admin');
+Route::view('/components-test', 'components-test')->can('view-admin');
 
 // Лише для гостей
 Route::middleware('guest')->group(function () {
